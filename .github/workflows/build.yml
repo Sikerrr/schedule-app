@@ -5,6 +5,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Unzip project archive
+        run: |
+          ZIP=$(find . -name '*.zip' -not -path './.git/*' | head -1)
+          echo "Archive: $ZIP"
+          unzip -q "$ZIP" -d .
       - name: Find project folder
         run: |
           DIR=$(dirname "$(find . -name settings.gradle.kts -not -path './.git/*' | head -1)")
